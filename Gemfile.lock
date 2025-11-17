@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    weasyprint (1.0.0)
+    weasyprint (2.0.0)
 
 GEM
   remote: https://rubygems.org/
