@@ -65,15 +65,18 @@ class WeasyPrint
       pdf.close_write
       pdf.gets(nil)
     end
-    result = File.read(path) if path
+    result = File.binread(path) if path
 
-    begin
-      result.to_s.strip.empty?
-    rescue Exception => e
-      puts result
+    # Force binary encoding for PDF data to avoid encoding errors when calling strip
+    if result
+      result = result.to_s.force_encoding('BINARY')
+      result_empty = result.empty? || result.strip.empty?
+    else
+      result_empty = true
     end
+    
     # $? is thread safe per http://stackoverflow.com/questions/2164887/thread-safe-external-process-in-ruby-plus-checking-exitstatus
-    raise "command failed (exitstatus=#{$?.exitstatus}): #{invoke}" if result.to_s.strip.empty? or !successful?($?)
+    raise "command failed (exitstatus=#{$?.exitstatus}): #{invoke}" if result_empty or !successful?($?)
     return result
   end
 

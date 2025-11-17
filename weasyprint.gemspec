@@ -20,7 +20,7 @@ Gem::Specification.new do |s|
   s.require_paths = ["lib"]
 
   # Developmnet Dependencies
-  s.add_development_dependency(%q<activesupport>, [">= 7.1.2"])
+  s.add_development_dependency(%q<activesupport>, [">= 8.1.1"])
   s.add_development_dependency(%q<mocha>, [">= 2.1.0"])
   s.add_development_dependency(%q<rack-test>, [">= 2.1.0"])
   s.add_development_dependency(%q<rake>, ["~>13.1.0"])
