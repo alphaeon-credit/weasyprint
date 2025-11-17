@@ -3,12 +3,16 @@ $LOAD_PATH.unshift(SPEC_ROOT)
 $LOAD_PATH.unshift(File.join(SPEC_ROOT, '..', 'lib'))
 require 'weasyprint'
 require 'rspec'
-require 'rspec/autorun'
 require 'mocha'
 require 'rack'
 require 'rack/test'
 require 'active_support'
 require 'custom_wkhtmltopdf_path' if File.exist?(File.join(SPEC_ROOT, 'custom_wkhtmltopdf_path.rb'))
+begin
+  require 'debug'
+rescue LoadError
+  # debug gem not available, skip
+end
 
 RSpec.configure do |config|
   include Rack::Test::Methods

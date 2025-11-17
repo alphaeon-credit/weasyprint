@@ -303,7 +303,7 @@ describe WeasyPrint do
     end
 
     after do
-      File.delete(@file_path)
+      File.delete(@file_path) if File.exist?(@file_path)
     end
 
     it "should create a file with the PDF as content" do
